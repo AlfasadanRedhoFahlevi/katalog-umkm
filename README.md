@@ -32,12 +32,16 @@ Sertakan juga `package-lock.json` yang dibuat oleh `npm install`.
 1. Vercel > Add New > Project > pilih repository > Deploy.
 2. Di proyek: Storage > Create Database > Neon (disarankan) > Connect to Project.
    Centang environment Production, Preview, dan Development.
-3. Settings > Environment Variables: pastikan ada `DATABASE_URL`.
+3. Pastikan Vercel menambahkan `DATABASE_URL` pada Settings > Environment Variables.
+   Jangan unggah nilai connection string ke GitHub. Kode aplikasi membuat tabel
+   `products` otomatis saat pertama kali aplikasi terhubung. Jika ingin membuatnya
+   lebih dulu, jalankan isi `database/schema.sql` di SQL Editor Neon.
    - Jika memakai Supabase, tambahkan `DATABASE_URL` sendiri berisi connection string
      "Transaction pooler" (port 6543). Setelah tabel terbuat, jalankan di SQL Editor:
      `ALTER TABLE products ENABLE ROW LEVEL SECURITY;`
 4. Deployments > Redeploy agar variabel terbaca.
-5. Cek `https://NAMA-PROYEK.vercel.app/health` (harus 200, "connected").
+5. Cek `https://NAMA-PROYEK.vercel.app/health` (harus 200, "connected"), lalu buka
+   halaman utama untuk melihat dan menambah produk.
 
 ## 4. Preview deployment
     git checkout -b ubah-tagline
